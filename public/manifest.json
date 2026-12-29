@@ -1,0 +1,10 @@
+{
+  "name": "Project Chaos",
+  "short_name": "Project Chaos",
+  "description": "Precision physics destruction game.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070a12",
+  "theme_color": "#070a12"
+}

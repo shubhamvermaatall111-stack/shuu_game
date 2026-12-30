@@ -24,7 +24,7 @@ export function ProjectileCollection() {
       className="overlay-layer"
       style={{
         justifyContent: 'flex-start',
-        padding: '22px 24px 36px',
+        padding: '22px max(24px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left))',
         background: 'radial-gradient(circle at 50% 0%, #172554 0%, #050814 68%)',
       }}
     >

@@ -27,7 +27,7 @@ export function LevelSelection() {
       className="overlay-layer"
       style={{
         justifyContent: 'flex-start',
-        padding: '22px 24px 36px',
+        padding: '22px max(24px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left))',
         background: `linear-gradient(180deg, rgba(5,8,20,0.82), rgba(5,8,20,0.95)), url(${currentWorld.bgAsset}) center/cover no-repeat`,
       }}
     >

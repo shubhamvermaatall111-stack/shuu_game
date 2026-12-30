@@ -84,9 +84,10 @@ export function MainMenu() {
       {/* Full-viewport Game Menu Hero (preserved cleanly above the fold) */}
       <section
         aria-label="Project Chaos Main Menu"
+        className="menu-hero"
         style={{
           position: 'relative',
-          minHeight: '100vh',
+          minHeight: '100dvh',
           width: '100%',
           display: 'flex',
           flexDirection: 'column',
@@ -100,9 +101,9 @@ export function MainMenu() {
         <header
           style={{
             position: 'absolute',
-            top: 20,
-            left: 24,
-            right: 24,
+            top: 'max(20px, env(safe-area-inset-top))',
+            left: 'max(24px, env(safe-area-inset-left))',
+            right: 'max(24px, env(safe-area-inset-right))',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -254,7 +255,7 @@ export function MainMenu() {
         <div
           style={{
             position: 'absolute',
-            bottom: 14,
+            bottom: 'max(14px, env(safe-area-inset-bottom))',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',

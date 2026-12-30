@@ -40,12 +40,16 @@ body,
   color: var(--text-main);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .app-root {
   position: relative;
   width: 100vw;
   height: 100vh;
+  /* dvh keeps the arena full-bleed under mobile browser chrome/notches */
+  height: 100dvh;
   overflow: hidden;
   background: #070a12;
 }
@@ -72,9 +76,22 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* flex-start + auto child margins: centres when content fits but keeps the top
+     reachable (scrollable) when a modal is taller than a short landscape viewport */
+  justify-content: flex-start;
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.overlay-layer > * {
+  margin-top: auto;
+  margin-bottom: auto;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .hud-layer {
@@ -85,7 +102,11 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px 18px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  /* keep HUD controls clear of landscape notches / rounded corners */
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
 }
 
 .hud-interactive {
@@ -255,8 +276,19 @@ body,
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
+  .overlay-layer {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
   .hud-layer {
-    padding: 8px 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    /* keep safe-area insets on short landscape phones / notched devices */
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .glass-panel {
+    border-radius: 13px;
   }
   .hud-pill {
     padding: 4px 10px;
@@ -266,11 +298,26 @@ body,
     width: 30px;
     height: 30px;
   }
+  .btn-primary {
+    padding: 9px 16px;
+    font-size: 0.8rem;
+  }
+  .btn-secondary {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 768px) {
+  .overlay-layer {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
   .hud-layer {
-    padding: 10px 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
   }
   .btn-primary {
     padding: 11px 18px;
@@ -279,6 +326,19 @@ body,
   .hud-pill {
     padding: 5px 9px;
     font-size: 0.78rem;
+  }
+}
+
+/* ── Landscape phone tuning (short viewports) ───────────────────────────── */
+@media (orientation: landscape) and (max-height: 560px) {
+  /* The menu hero centres its content on desktop; on a short landscape phone
+     that collides with the absolutely-positioned header/footer, so top-align it
+     and reserve room for both bars instead of letting them overlap. */
+  .menu-hero {
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    padding-top: 68px;
+    padding-bottom: 88px;
   }
 }
 

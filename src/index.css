@@ -281,3 +281,181 @@ body,
     font-size: 0.78rem;
   }
 }
+
+/* ── Editorial Game Guide (below-the-fold on Main Menu) ─────────────────── */
+.seo-guide-shell {
+  width: 100%;
+  background: linear-gradient(180deg, #070a12 0%, #090e1a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 72px 24px 56px;
+}
+
+.seo-guide-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.seo-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.seo-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 8px;
+}
+
+.seo-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.seo-h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+}
+
+.seo-lead {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.seo-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #94a3b8;
+}
+
+.seo-grid-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.seo-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.seo-card,
+.seo-sector-card,
+.seo-media-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.seo-card {
+  padding: 20px;
+}
+
+.seo-media-card {
+  padding: 10px;
+}
+
+.seo-caption {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 10px 4px 2px;
+  text-align: center;
+}
+
+.seo-arsenal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.seo-arsenal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seo-controls-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  font-size: 14px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.seo-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seo-faq-item {
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.seo-faq-q {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.seo-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 28px;
+}
+
+.seo-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.seo-link:hover {
+  color: #38bdf8;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  .seo-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .seo-guide-shell {
+    padding: 48px 16px 40px;
+  }
+}

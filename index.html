@@ -2,20 +2,188 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Project Chaos | Sci-Fi Chain Reaction Strategy Game</title>
+    <meta
+      name="description"
+      content="Enter Project Chaos, a sci-fi chain reaction strategy game. Aim, shatter and trigger explosive reactions across 105 levels, 10 sectors and 5 boss battles."
+    />
+    <meta name="author" content="Shubham Verma" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#070a12" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Project Chaos" />
     <meta name="screen-orientation" content="landscape" />
-    <link rel="manifest" href="./manifest.json" />
-    <title>PROJECT CHAOS — Aim. Shatter. Chain React.</title>
+
+    <link rel="canonical" href="https://shuu-game.vercel.app/" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Project Chaos" />
+    <meta property="og:url" content="https://shuu-game.vercel.app/" />
+    <meta property="og:title" content="Project Chaos | Sci-Fi Chain Reaction Strategy Game" />
+    <meta
+      property="og:description"
+      content="Aim, shatter, and chain react across 10 sectors, 105 levels, and boss battles in this free browser-based sci-fi physics destruction strategy game."
+    />
+    <meta property="og:image" content="https://shuu-game.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Project Chaos — Sci-fi chain reaction strategy browser game preview" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://shuu-game.vercel.app/" />
+    <meta name="twitter:title" content="Project Chaos | Sci-Fi Chain Reaction Strategy Game" />
+    <meta
+      name="twitter:description"
+      content="Aim, shatter, and trigger chain reactions across 105 levels, 10 sectors, 16 projectiles, and daily challenges. Play free in your browser."
+    />
+    <meta name="twitter:image" content="https://shuu-game.vercel.app/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Project Chaos gameplay banner" />
+
+    <!-- Preload critical hero background for faster LCP -->
+    <link rel="preload" as="image" href="/assets/backgrounds/world-1.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Google Fonts with display=swap -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (verified facts only — no invented ratings, reviews, or player counts) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://shuu-game.vercel.app/#website",
+            "url": "https://shuu-game.vercel.app/",
+            "name": "Project Chaos",
+            "description": "Sci-fi chain reaction strategy and physics destruction game playable in the browser.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://shuu-game.vercel.app/#developer" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://shuu-game.vercel.app/#developer",
+            "name": "Shubham Verma"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://shuu-game.vercel.app/#game",
+            "name": "Project Chaos",
+            "alternateName": "PROJECT CHAOS",
+            "url": "https://shuu-game.vercel.app/",
+            "image": "https://shuu-game.vercel.app/og-image.jpg",
+            "screenshot": [
+              "https://shuu-game.vercel.app/images/gameplay-hologram-court.webp",
+              "https://shuu-game.vercel.app/images/sector-cyber-city.webp"
+            ],
+            "description": "Enter Project Chaos, a sci-fi chain reaction strategy game. Aim, shatter and trigger explosive reactions across 105 levels, 10 sectors and 5 boss battles.",
+            "genre": ["Strategy", "Physics", "Puzzle", "Action"],
+            "gamePlatform": "Web browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any (Web Browser)",
+            "inLanguage": "en",
+            "author": { "@id": "https://shuu-game.vercel.app/#developer" },
+            "creator": { "@id": "https://shuu-game.vercel.app/#developer" },
+            "numberOfPlayers": {
+              "@type": "QuantitativeValue",
+              "value": 1
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://shuu-game.vercel.app/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://shuu-game.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you play Project Chaos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drag back on the launcher to set angle and power, release to fire, and tap or click mid-flight to trigger your active projectile's special ability. You can also adjust launcher height with W/S or Arrow Up/Down and press F (or tap the opposite emitter) to flank."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many levels and sectors are in Project Chaos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Project Chaos features 105 playable levels across 10 sci-fi sectors—100 campaign stages plus 5 secret bonus challenges—along with boss encounters and additional arcade modes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I play Project Chaos on mobile?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Project Chaos supports touch aiming and mid-flight ability activation in mobile browsers. Rotate your phone to landscape mode for the full widescreen arena."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Project Chaos free to play?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Project Chaos is playable directly in your web browser with no download required."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic static fallback for crawlers & pre-JS paint (replaced seamlessly by React on load) -->
+      <main style="max-width:960px;margin:0 auto;padding:48px 24px;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;line-height:1.6">
+        <header>
+          <p style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#94a3b8">10 Sectors · 105 Levels · 5 Bosses</p>
+          <h1 style="font-family:'Space Grotesk',system-ui,sans-serif;font-size:48px;margin:10px 0;color:#f8fafc">PROJECT CHAOS</h1>
+          <p style="font-size:18px;color:#cbd5e1">Aim. Shatter. Chain React.</p>
+          <p>Enter Project Chaos, a sci-fi chain reaction strategy game. Aim, shatter and trigger explosive reactions across 105 levels, 10 sectors and 5 boss battles.</p>
+        </header>
+        <nav aria-label="Primary navigation" style="margin:24px 0;display:flex;gap:16px;flex-wrap:wrap">
+          <a href="/how-to-play" style="color:#38bdf8">How to Play</a>
+          <a href="/gameplay" style="color:#38bdf8">Gameplay</a>
+          <a href="/features" style="color:#38bdf8">Features</a>
+          <a href="/about" style="color:#38bdf8">About</a>
+          <a href="/privacy-policy" style="color:#38bdf8">Privacy Policy</a>
+        </nav>
+        <section>
+          <h2>10 Sci-Fi Sectors &amp; 105 Playable Levels</h2>
+          <p>Progress through Neon Outpost, Crystal Valley, Industrial Ruins, Frozen Frontier, Magnetic Storm, Volcanic Core, Cyber City, Gravity Lab, Dark Dimension, and Final Frontier—plus 5 secret bonus stages.</p>
+        </section>
+        <section>
+          <h2>Arsenal, Lab &amp; Game Modes</h2>
+          <p>Master 16 distinct projectiles including Plasma Orb, Nuclear Core, Lightning Striker, Magnetic Sphere, Frost Bomb, Sonic Blaster, Drill Projectile, and Black Hole Core, plus unlockable elite projectiles, Evolution Lab upgrades, Daily Challenges, Trophies, Achievements, and arcade modes including Boss Rush, Survival, Precision, Destruction Lab, Time Attack, and Endless Chaos.</p>
+        </section>
+        <footer>
+          <p>Developed by Shubham Verma.</p>
+        </footer>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

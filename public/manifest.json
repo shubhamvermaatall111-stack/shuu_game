@@ -1,10 +1,31 @@
 {
   "name": "Project Chaos",
   "short_name": "Project Chaos",
-  "description": "Precision physics destruction game.",
-  "start_url": "./",
+  "description": "Sci-fi chain reaction strategy and physics destruction game across 10 sectors and 105 levels.",
+  "start_url": "/",
+  "scope": "/",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#070a12",
-  "theme_color": "#070a12"
+  "theme_color": "#070a12",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

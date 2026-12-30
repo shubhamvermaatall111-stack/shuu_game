@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Do not waste crawl budget on internal dev/verification artifacts
+Disallow: /scripts/
+
+Sitemap: https://shuu-game.vercel.app/sitemap.xml

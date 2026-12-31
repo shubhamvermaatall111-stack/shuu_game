@@ -19,7 +19,7 @@
 | Accessibility | `user-scalable=no` / `maximum-scale=1.0` blocked pinch-zoom; several icon buttons lacked `aria-label`. | Medium | Fixed viewport meta and added accessible labels & focus rings |
 | Social Sharing | No Open Graph image (`og-image.jpg`) or branded favicons/PWA icons. | High | Generated `og-image.jpg` (1200×630), `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
 | Mobile Landscape | Added earlier via `manifest.json`, `LandscapeGuard`, and user-tap orientation lock. | Done | Preserved + updated manifest with icons and `/ ` start_url |
-| Verification File | `public/google21e02a1655dd9e96.html` present for Google Search Console. | Done | Preserved untouched (`cleanUrls` intentionally NOT forced so `.html` is never 308-redirected) |
+| Verification File | `public/google3aff9cac3dcacda0.html` present for Google Search Console. | Done | Preserved untouched (`cleanUrls` intentionally NOT forced so `.html` is never 308-redirected) |
 | Data Consistency Note | Website copy & `achievements.ts` reference **5 Bosses**, while `src/game/levels/levelDesigns.ts` defines a `boss` objective on level 10 of all 10 sectors (+1 secret boss). No existing gameplay/achievements were altered; align copy/badges whenever you choose. | Low (Info) | Flagged honestly |
 
 ---
@@ -68,12 +68,12 @@
 
 - **Property URL:** `https://shuu-game.vercel.app/`
 - **Sitemap URL:** `https://shuu-game.vercel.app/sitemap.xml`
-- **HTML Verification File URL:** `https://shuu-game.vercel.app/google21e02a1655dd9e96.html`
+- **HTML Verification File URL:** `https://shuu-game.vercel.app/google3aff9cac3dcacda0.html`
 
 ### Step-by-Step Checklist (Manual Actions Required in Your Google Account)
 1. **Deploy the latest `main` commit** on Vercel and confirm these URLs return HTTP `200`:
    - `https://shuu-game.vercel.app/`
-   - `https://shuu-game.vercel.app/google21e02a1655dd9e96.html`
+   - `https://shuu-game.vercel.app/google3aff9cac3dcacda0.html`
    - `https://shuu-game.vercel.app/robots.txt`
    - `https://shuu-game.vercel.app/sitemap.xml`
    - `https://shuu-game.vercel.app/how-to-play`
@@ -81,7 +81,7 @@
    - `https://shuu-game.vercel.app/features`
    - `https://shuu-game.vercel.app/about`
    - `https://shuu-game.vercel.app/privacy-policy`
-2. **Verify Ownership:** In Google Search Console, select your **URL prefix** property (`https://shuu-game.vercel.app/`), choose **HTML file**, and click **Verify** (`google21e02a1655dd9e96.html` is already deployed inside `public/`).
+2. **Verify Ownership:** In Google Search Console, select your **URL prefix** property (`https://shuu-game.vercel.app/`), choose **HTML file**, and click **Verify** (`google3aff9cac3dcacda0.html` is already deployed inside `public/`).
 3. **Submit Sitemap:** Open **Indexing → Sitemaps**, enter `sitemap.xml`, and click **Submit**. Confirm status shows **Success** with 6 discovered URLs.
 4. **Inspect & Request Indexing:** Use the top search bar (**URL Inspection**) to inspect `https://shuu-game.vercel.app/`, confirm Google can fetch and render it, then click **Request Indexing**. Repeat for `/how-to-play`, `/gameplay`, and `/features`.
 5. **Validate Rich Results & Social Previews:**

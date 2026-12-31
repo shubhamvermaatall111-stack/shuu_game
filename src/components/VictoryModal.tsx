@@ -37,14 +37,23 @@ export function VictoryModal() {
     : '#64748b';
 
   return (
-    <div className="overlay-layer" style={{ background: 'rgba(3, 6, 18, 0.72)', backdropFilter: 'blur(8px)', padding: 18 }}>
+    <div
+      className="overlay-layer"
+      style={{
+        background: 'rgba(3, 6, 18, 0.72)',
+        backdropFilter: 'blur(8px)',
+        // compact vertical padding on short landscape phones, full safe-area on the sides
+        padding:
+          'clamp(10px, 2.4vh, 18px) max(18px, env(safe-area-inset-right)) clamp(10px, 2.4vh, 18px) max(18px, env(safe-area-inset-left))',
+      }}
+    >
       <div
         ref={cardRef}
-        className="glass-panel"
+        className="glass-panel score-card"
         style={{
           maxWidth: 460,
           width: '100%',
-          padding: '28px 26px',
+          padding: 'clamp(16px, 3.4vh, 28px) clamp(16px, 4.5vw, 26px)',
           textAlign: 'center',
           borderColor: 'rgba(250,204,21,0.55)',
           boxShadow: '0 0 60px rgba(0,240,255,0.22), 0 24px 60px rgba(0,0,0,0.65)',
@@ -53,25 +62,25 @@ export function VictoryModal() {
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#00f0ff', letterSpacing: '0.2em', marginBottom: 4 }}>
           {isArcade ? 'ARCADE MODE CLEARED' : isDailyMode ? 'DAILY ANOMALY CLEARED' : 'SECTOR DOMINATED'}
         </div>
-        <h2 className="neon-title" style={{ fontSize: 34, marginBottom: 14 }}>
+        <h2 className="neon-title" style={{ fontSize: 'clamp(22px, 7vh, 34px)', marginBottom: 'clamp(8px, 1.6vh, 14px)' }}>
           VICTORY!
         </h2>
 
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 'clamp(10px, 2vh, 18px)' }}>
           <StarBadge stars={lastResult.stars} size={42} />
         </div>
 
         <div
           style={{
-            padding: '14px 16px',
+            padding: 'clamp(9px, 1.8vh, 14px) clamp(10px, 2.5vw, 16px)',
             borderRadius: 14,
             background: 'rgba(0,0,0,0.34)',
             border: '1px solid rgba(148,163,184,0.2)',
-            marginBottom: 16,
+            marginBottom: 'clamp(10px, 2vh, 16px)',
           }}
         >
           <div style={{ fontSize: 12, color: '#94a3b8', fontFamily: 'var(--font-display)' }}>FINAL SCORE</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 900, color: '#fef08a', lineHeight: 1.15 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 8vh, 36px)', fontWeight: 900, color: '#fef08a', lineHeight: 1.15 }}>
             {lastResult.score.toLocaleString()}
           </div>
           {lastResult.isNewBest && (
@@ -81,32 +90,32 @@ export function VictoryModal() {
           )}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16, fontSize: 13 }}>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(7px, 1.5vh, 10px)', marginBottom: 'clamp(10px, 2vh, 16px)', fontSize: 13 }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>DESTRUCTION</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: '#38bdf8' }}>
               {lastResult.destructionPct}%
             </div>
           </div>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>ACCURACY</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: '#34d399' }}>
               {lastResult.accuracy}%
             </div>
           </div>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>AMMO BONUS</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17, color: '#facc15' }}>
               +{lastResult.projectilesLeftBonus.toLocaleString()}
             </div>
           </div>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>MAX COMBO</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: '#c084fc' }}>
               {lastResult.maxCombo}X
             </div>
           </div>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>CHAOS SCORE</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: chaosColor }}>
               {lastResult.chaosScore.toLocaleString()}
@@ -115,7 +124,7 @@ export function VictoryModal() {
               {chaosLabel}
             </div>
           </div>
-          <div style={{ padding: 10, borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
+          <div style={{ padding: 'clamp(7px, 1.6vh, 10px)', borderRadius: 11, background: 'rgba(15,23,42,0.75)' }}>
             <div style={{ color: '#94a3b8', fontSize: 11 }}>ENEMIES DOWN</div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: '#fb7185' }}>
               {lastResult.enemiesDefeated}/{lastResult.enemiesTotal}

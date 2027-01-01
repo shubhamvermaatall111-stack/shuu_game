@@ -56,11 +56,11 @@ export function directDifficulty(rank: number, isDaily = false, assist: AssistSi
   const aid = struggling ? 1 : 0;
 
   const levelPowerScale = 1 + norm * (1 - aid * 0.2);
-  const enemyHpScale = (1 + norm * 1.45) * (1 - aid * 0.12);
-  const blockHpScale = (1 + norm * 0.92) * (1 - aid * 0.1);
-  const shellDamage = Math.round(lerp(38, 64, norm) * (1 - aid * 0.18));
-  // A struggling player also gets more breathing room between counter-battery.
-  const turretInterval = lerp(5.4, 2.5, norm) * (1 + aid * 0.25);
+  const enemyHpScale = (1 + norm * 1.05) * (1 - aid * 0.12);
+  const blockHpScale = (1 + norm * 0.82) * (1 - aid * 0.1);
+  const shellDamage = Math.round(lerp(24, 42, norm) * (1 - aid * 0.18));
+  // Keep breathing room between counter-battery volleys while preserving a monotonic ramp.
+  const turretInterval = lerp(5.8, 3.4, norm) * (1 + aid * 0.25);
 
   const dir = r % 2 === 0 ? 1 : -1;
   const windForce = r >= 15 ? dir * Number((0.06 + ((r - 15) / 90) * 0.24).toFixed(3)) : 0;

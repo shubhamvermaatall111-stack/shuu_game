@@ -407,7 +407,7 @@ function generateCampaignLevels(): LevelDefinition[] {
       // PROJECT CHAOS: stamp combat personalities onto the defenders.
       assignAiRoles(enemies, wt.worldId, rampT);
 
-      const projectiles = projectilesFor(id, design.ammo);
+      const projectiles = projectilesFor(id, isBoss ? Math.min(8, design.ammo + 1) : design.ammo);
       const diff = (isBoss ? 5 : Math.min(4, Math.ceil(globalIdx / 25))) as 1 | 2 | 3 | 4 | 5;
       const objective = objectiveFromDesign(design);
       const starThresholds = computeStarThresholds(safeBlocks, enemies, projectiles.length);

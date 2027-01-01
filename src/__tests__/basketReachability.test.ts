@@ -42,7 +42,7 @@ interface HoopSpec {
 function hoopsForLevel(level: LevelDefinition): HoopSpec[] {
   const lvlRank = Math.min(105, Math.max(1, level.isDaily ? 42 : level.id));
   const prog = (lvlRank - 1) / 104;
-  const stdRadius = Math.round(lerp(66, 38, prog));
+  const stdRadius = Math.round(lerp(66, 46, prog));
   const mainX = 595 + ((lvlRank - 1) % 3) * 32;
   const mainY = 445 - (level.worldId % 3) * 26 + ((lvlRank * 13) % 32) - 16;
   switch (level.hoopMode ?? 'standard') {

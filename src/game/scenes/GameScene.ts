@@ -1644,18 +1644,16 @@ export class GameScene extends Phaser.Scene {
     // STRICTLY MONOTONIC LEVEL-BY-LEVEL DIFFICULTY RAMP (1 -> 2 -> 3 -> ... -> 100 -> 105)
     const lvlRank = Math.min(105, Math.max(1, level.isDaily ? 42 : level.id));
     const prog = (lvlRank - 1) / 104; // strictly grows every single level!
-    const speedScale = 0.58 + prog * 1.68 + (level.isBossLevel ? 0.22 : 0);
+    const speedScale = 0.58 + prog * 1.12 + (level.isBossLevel ? 0.14 : 0);
 
     // 1. PRIMARY HORIZONTAL OBSTACLE RING — the single basket/gate per level.
-    //    §5 — the ring's configuration is authored per level (hoopMode) so the
-    //    signature "thread the basket" mechanic reads differently every sector,
-    //    while always remaining the mandatory gate before any level can clear.
-    const stdRadius = Math.round(Phaser.Math.Linear(66, 38, prog));
-    const stdWingW = Math.round(Phaser.Math.Linear(18, 112, prog));
+    //    Keeps fair clearance for every projectile even at peak campaign rank.
+    const stdRadius = Math.round(Phaser.Math.Linear(66, 46, prog));
+    const stdWingW = Math.round(Phaser.Math.Linear(16, 68, prog));
     const mainX = 595 + ((lvlRank - 1) % 3) * 32;
     const mainY = 445 - (level.worldId % 3) * 26 + ((lvlRank * 13) % 32) - 16;
-    const ampX = Math.round(Phaser.Math.Linear(34, 152, prog));
-    const ampY = lvlRank <= 2 ? 0 : Math.round(Phaser.Math.Linear(8, 46, prog));
+    const ampX = Math.round(Phaser.Math.Linear(34, 118, prog));
+    const ampY = lvlRank <= 2 ? 0 : Math.round(Phaser.Math.Linear(8, 34, prog));
     const mainSpeed = 0.85 * speedScale;
     switch (level.hoopMode ?? 'standard') {
       case 'wide':
@@ -3006,12 +3004,11 @@ export class GameScene extends Phaser.Scene {
   }
 
   private disruptLauncher(x: number, y: number) {
-    const alreadyDisrupted = this.launcherDisruptTimer > 0.2;
-    this.launcherDisruptTimer = 1.15;
+    // Prevent back-to-back stunlocks from overlapping enemy volleys.
+    if (this.launcherDisruptTimer > 0) return;
+    this.launcherDisruptTimer = 0.75;
     this.vfx.hitFlash(x, y, 0xf43f5e, 22);
-    if (!alreadyDisrupted) {
-      this.vfx.floatingText(this.launcherX, this.launcherY - 52, 'DISRUPTED', '#fda4af', 13);
-    }
+    this.vfx.floatingText(this.launcherX, this.launcherY - 52, 'DISRUPTED', '#fda4af', 13);
     this.cameras.main.shake(200, 0.006);
     soundEngine.playImpact('metal', 0.8);
   }
@@ -4892,8 +4889,7 @@ export class GameScene extends Phaser.Scene {
     if (wipeWins && this.enemiesTotal > 0 && this.enemies.every((e) => e.defeated)) return true;
     switch (this.objective.kind) {
       case 'boss': {
-        const boss = this.enemies.find((e) => e.type === 'boss' && !e.defeated);
-        return Boolean(boss && boss.defeated);
+        return !this.enemies.some((e) => e.type === 'boss' && !e.defeated);
       }
       case 'demolish': {
         const pct = this.objective.demolishPct ?? 60;

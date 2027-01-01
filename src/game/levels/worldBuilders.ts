@@ -694,15 +694,17 @@ export function buildBossArena(
     enemies.push({ x: cx + 125, y: roofY - 95, type: escorts[3] });
   }
 
+  // Boss arenas keep a single readable firing lane into the mandatory hoop.
+  // Keep hazards in the mid/far field so they challenge aim without hijacking the gate.
   if (worldId >= 4) {
     movingPlatforms.push({
-      x: 690,
-      y: 455,
-      w: 112,
-      h: 22,
+      x: 785,
+      y: 470,
+      w: 108,
+      h: 20,
       dx: 0,
-      dy: 95,
-      speed: 1.5,
+      dy: 85,
+      speed: 1.35,
       material: 'energy',
     });
   }
@@ -713,25 +715,25 @@ export function buildBossArena(
     gravityZones.push({ x: 620, y: 420, w: 320, h: 280, gravityScale: 0.35, label: 'LOW-G' });
   }
   if (worldId === 10) {
-    portals.push({ id: `boss_p_${worldId}`, ax: 560, ay: 450, bx: cx + 290, by: 260, color: '#facc15' });
+    // Positioned past the mandatory ring so players choose whether to warp for a flank shot.
+    portals.push({ id: `boss_p_${worldId}`, ax: 790, ay: 315, bx: cx + 290, by: 260, color: '#facc15' });
   }
 
-  // Mid-field hazard — bosses keep a single readable obstacle, never a spam of
-  // deflectors, so the throne always keeps a clean, viable firing line.
+  // Mid-field hazard — positioned beyond the hoop opening so shots can always thread the ring.
   const bossHeat = (worldId - 1) / 9;
   if (worldId >= 5) {
-    magneticZones.push({ x: 600, y: 440, radius: Math.round(160 + bossHeat * 40), strength: 0.85 });
+    magneticZones.push({ x: 870, y: 440, radius: Math.round(140 + bossHeat * 30), strength: 0.7 });
   }
 
-  // Boss arenas field heavier machinery as the campaign escalates.
+  // Boss arenas field heavier machinery as the campaign escalates — clear of the hoop throat.
   if (worldId === 3 || worldId === 6 || worldId === 10) {
-    crushers.push({ x: 610, y: 250, w: 72, h: 50, drop: Math.round(440 + bossHeat * 80), period: Number((3.3 - bossHeat * 0.9).toFixed(2)), phase: 0.4 });
+    crushers.push({ x: 795, y: 245, w: 68, h: 48, drop: Math.round(410 + bossHeat * 65), period: Number((3.4 - bossHeat * 0.7).toFixed(2)), phase: 0.4 });
   }
   if (worldId === 5 || worldId === 9 || worldId === 10) {
-    generators.push({ x: 600, y: GROUND_Y - 48, radius: 38, hp: Math.round(180 + bossHeat * 200) });
+    generators.push({ x: 600, y: GROUND_Y - 48, radius: 38, hp: Math.round(160 + bossHeat * 160) });
   }
   if (worldId === 4 || worldId === 8 || worldId === 10) {
-    laserGates.push({ x: 640, y: 430, w: Math.round(200 + bossHeat * 80), period: Number((3.5 - bossHeat * 0.9).toFixed(2)), phase: 0.25 });
+    laserGates.push({ x: 835, y: 385, w: Math.round(165 + bossHeat * 45), period: Number((3.6 - bossHeat * 0.7).toFixed(2)), phase: 0.25 });
   }
   if (worldId === 7 || worldId === 10) {
     conveyors.push({ x: 640, y: GROUND_Y - 8, w: Math.round(210 + bossHeat * 60), h: 16, speed: Math.round(48 + bossHeat * 40), dir: 1 });

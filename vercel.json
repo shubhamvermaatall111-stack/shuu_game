@@ -5,6 +5,7 @@
     { "source": "/how-to-play", "destination": "/how-to-play/index.html" },
     { "source": "/gameplay", "destination": "/gameplay/index.html" },
     { "source": "/features", "destination": "/features/index.html" },
+    { "source": "/games-like-angry-birds", "destination": "/games-like-angry-birds/index.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" }
   ],
   "headers": [

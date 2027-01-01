@@ -62,7 +62,10 @@ export function GameGuideSection({ onPlay, onScrollTop }: GameGuideSectionProps)
                 Every level challenges you to read gravity, crosswinds, moving barriers, and enemy
                 defenses before firing. Because abilities trigger strictly on your command and
                 nothing fires automatically before your first shot, every collapse is earned
-                through timing and planning.
+                through timing and planning. It is a free physics shooting game in the
+                slingshot-aiming tradition — if you enjoy{' '}
+                <a href="/games-like-angry-birds" className="seo-link">games like Angry Birds</a>,
+                you will feel right at home.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
                 <button className="btn-primary" style={{ padding: '11px 22px', fontSize: 13 }} onClick={onPlay}>
@@ -245,6 +248,7 @@ export function GameGuideSection({ onPlay, onScrollTop }: GameGuideSectionProps)
               <a href="/how-to-play" className="seo-link">How to Play</a>
               <a href="/gameplay" className="seo-link">Gameplay</a>
               <a href="/features" className="seo-link">Features</a>
+              <a href="/games-like-angry-birds" className="seo-link">Games Like Angry Birds</a>
               <a href="/about" className="seo-link">About</a>
               <a href="/privacy-policy" className="seo-link">Privacy Policy</a>
             </nav>

@@ -253,6 +253,7 @@ function renderLayout({ slug, title, description, eyebrow, heading, lead, bodyHt
           <a href="/how-to-play">How to Play</a> ·
           <a href="/gameplay">Gameplay</a> ·
           <a href="/features">Features</a> ·
+          <a href="/games-like-angry-birds">Games Like Angry Birds</a> ·
           <a href="/about">About</a> ·
           <a href="/privacy-policy">Privacy Policy</a>
         </span>
@@ -348,6 +349,30 @@ const PAGES = [
         <li>Local save progress stored safely in your browser.</li>
         <li>Nothing runs automatically before your first shot—every ability and turn respects player control.</li>
       </ul>
+    `,
+  },
+  {
+    slug: 'games-like-angry-birds',
+    title: 'Games Like Angry Birds — Free Browser Physics Shooting Game | Project Chaos',
+    description:
+      'Looking for games like Angry Birds? Project Chaos is a free browser physics shooting game with slingshot-style aiming, chain-reaction destruction, 105 levels and boss fights.',
+    eyebrow: 'Alternatives & Comparisons',
+    heading: 'Games Like Angry Birds',
+    lead: 'If you love the slingshot-aiming physics of Angry Birds, Project Chaos delivers the same launch-and-collapse thrill inside a sci-fi chain-reaction arena — free, in your browser, with no download.',
+    bodyHtml: `
+      <img class="hero-img" src="/images/gameplay-hologram-court.webp" alt="Physics shooting gameplay in Project Chaos, a free browser game like Angry Birds" width="770" height="903" />
+      <h2>What Feels Familiar</h2>
+      <p>Angry Birds built its fame on one simple loop: set your angle, judge your power, release, and watch physics do the rest. Project Chaos keeps that satisfying slingshot-style aiming and precise structural destruction, then layers a sci-fi 16-projectile arsenal, moving scoring rings, gravity anomalies, and multi-phase boss fights on top.</p>
+      <h2>How Project Chaos Is Different</h2>
+      <div class="grid">
+        <div class="card"><h3>16 Science-Fiction Projectiles</h3><p>Instead of one bird, choose from Plasma Orbs, Nuclear Cores, Lightning Strikers, Frost Bombs, Drill Projectiles, Black Hole Cores, and eight unlockable elite warheads.</p></div>
+        <div class="card"><h3>Mid-Flight Abilities</h3><p>Tap or click while your projectile is airborne to trigger its special power exactly when you want it — nothing fires automatically.</p></div>
+        <div class="card"><h3>105 Levels, 10 Sectors</h3><p>Ten themed sci-fi sectors built from wood, glass, crystal, metal, and alloy, with crosswinds, low-gravity wells, and phase portals.</p></div>
+        <div class="card"><h3>Bosses &amp; Arcade Modes</h3><p>Multi-stage bosses with destructible armor, plus six arcade modes including Boss Rush, Survival, Precision, and Endless Chaos.</p></div>
+      </div>
+      <h2>Play Free, Straight in Your Browser</h2>
+      <p>Project Chaos runs instantly in any modern browser on desktop and mobile — no download, no installation, and no account required. On phones, rotate to landscape for the full widescreen arena.</p>
+      <p style="font-size:13px;color:#64748b">Project Chaos is an original, independent game inspired by the slingshot physics-shooting genre. It is not affiliated with, endorsed by, or connected to Angry Birds or Rovio Entertainment.</p>
     `,
   },
   {

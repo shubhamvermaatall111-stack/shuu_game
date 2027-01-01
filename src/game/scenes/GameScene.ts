@@ -142,6 +142,7 @@ interface ShellEntity {
 
 /** PROJECT CHAOS §5: a telegraphed laser turret beam. */
 interface BeamEntity {
+  ownerId?: number;
   x1: number;
   y1: number;
   x2: number;
@@ -154,6 +155,7 @@ interface BeamEntity {
 
 /** PROJECT CHAOS §5: a shockwave generator's expanding damage ring. */
 interface ShockwaveEntity {
+  ownerId?: number;
   x: number;
   y: number;
   r: number;
@@ -794,9 +796,33 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
+  private clearEnemyEffects() {
+    for (const s of this.shells) {
+      s.sprite.destroy();
+      s.glow.destroy();
+    }
+    this.shells = [];
+    for (const b of this.beams) b.gfx.destroy();
+    this.beams = [];
+    for (const w of this.shockwaves) w.gfx.destroy();
+    this.shockwaves = [];
+    for (const tz of this.enemyMagneticTraps) tz.gfx.destroy();
+    this.enemyMagneticTraps = [];
+    for (const e of this.enemies) {
+      e.turretGfx?.clear();
+      e.shieldGfx?.clear();
+    }
+    this.aiOverlayGfx?.clear();
+    this.bossArmorGfx?.clear();
+    this.lockReticleGfx?.clear();
+    this.lockedEnemy = null;
+  }
+
   private clearLevel() {
     this.time.removeAllEvents();
     this.tweens.killAll();
+    this.vfx?.clearAll();
+    this.clearEnemyEffects();
     this.parallax?.destroy();
     this.parallax = null;
 
@@ -809,7 +835,7 @@ export class GameScene extends Phaser.Scene {
     }
     this.blocks = [];
 
-    // Remove enemies
+    // Remove enemies (including red turret indicator graphics!)
     for (const e of this.enemies) {
       this.matter.world.remove(e.body);
       e.sprite.destroy();
@@ -817,6 +843,9 @@ export class GameScene extends Phaser.Scene {
       e.hpBg.destroy();
       e.hpBar.destroy();
       e.shieldGfx?.destroy();
+      e.shieldGfx = undefined;
+      e.turretGfx?.destroy();
+      e.turretGfx = undefined;
     }
     this.enemies = [];
 
@@ -852,20 +881,8 @@ export class GameScene extends Phaser.Scene {
     for (const bh of this.blackHoles) bh.gfx.destroy();
     this.blackHoles = [];
 
-    for (const s of this.shells) {
-      s.sprite.destroy();
-      s.glow.destroy();
-    }
-    this.shells = [];
     this.launcherDisruptTimer = 0;
-
-    // §5 — clear the wider enemy arsenal between levels.
-    for (const b of this.beams) b.gfx.destroy();
-    this.beams = [];
-    for (const w of this.shockwaves) w.gfx.destroy();
-    this.shockwaves = [];
-    for (const tz of this.enemyMagneticTraps) tz.gfx.destroy();
-    this.enemyMagneticTraps = [];
+    this.abilityJamTimer = 0;
 
     for (const h of this.hoops) {
       this.matter.world.remove(h.leftRim);
@@ -1435,14 +1452,14 @@ export class GameScene extends Phaser.Scene {
     const gfx = this.bossArmorGfx;
     if (!gfx) return;
     gfx.clear();
-    if (!boss.armored) return;
+    if (!boss.armored || this.ended || en.defeated) return;
     const cx = en.body.position.x;
     const cy = en.body.position.y;
-    const r = en.radius + 11;
+    const r = en.radius + 5;
     const glow = boss.vulnerable ? 0xfacc15 : 0x38bdf8;
-    gfx.lineStyle(3, glow, 0.28);
+    gfx.lineStyle(1.4, glow, 0.24);
     gfx.strokeCircle(cx, cy, r);
-    gfx.lineStyle(4, glow, 0.92);
+    gfx.lineStyle(2.4, glow, 0.82);
     gfx.beginPath();
     gfx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.04, boss.armorRatio), false);
     gfx.strokePath();
@@ -1929,12 +1946,12 @@ export class GameScene extends Phaser.Scene {
           MatterBody.setVelocity(body, { x: Phaser.Math.Linear(body.velocity.x, beltSpeed, 0.28), y: body.velocity.y });
         }
       };
-      for (const b of this.blocks) {
-        if (b.destroyed || b.isStatic) continue;
-        applyTo(b.body, Math.max(b.w, b.h) / 2);
-      }
-      // Belts only carry defenders once the player has engaged.
       if (this.shotsFired > 0) {
+        for (const b of this.blocks) {
+          if (b.destroyed || b.isStatic) continue;
+          applyTo(b.body, Math.max(b.w, b.h) / 2);
+        }
+        // Belts only carry defenders once the player has engaged.
         for (const e of this.enemies) {
           if (e.defeated || ENEMIES[e.type].flying) continue;
           applyTo(e.body, e.radius);
@@ -2184,12 +2201,12 @@ export class GameScene extends Phaser.Scene {
           MatterBody.applyForce(body, body.position, { x: fx, y: fy });
         }
       };
-      for (const b of this.blocks) {
-        if (b.destroyed || b.isStatic) continue;
-        shove(b.body, Math.max(b.w, b.h) / 2);
-      }
-      // Gears only grip defenders once the player has engaged.
       if (this.shotsFired > 0) {
+        for (const b of this.blocks) {
+          if (b.destroyed || b.isStatic) continue;
+          shove(b.body, Math.max(b.w, b.h) / 2);
+        }
+        // Gears only grip defenders once the player has engaged.
         for (const e of this.enemies) {
           if (e.defeated) continue;
           shove(e.body, e.radius);
@@ -2221,12 +2238,12 @@ export class GameScene extends Phaser.Scene {
       const apply = (body: MatterTypes.Body, factor: number) => {
         if (inZone(body)) MatterBody.applyForce(body, body.position, { x: pull * factor * body.mass, y: 0 });
       };
-      for (const b of this.blocks) {
-        if (b.destroyed || b.isStatic) continue;
-        apply(b.body, MATERIALS[b.material].metallic ? 1 : 0.3);
-      }
-      // Rails only pull defenders once the player has engaged.
       if (this.shotsFired > 0) {
+        for (const b of this.blocks) {
+          if (b.destroyed || b.isStatic) continue;
+          apply(b.body, MATERIALS[b.material].metallic ? 1 : 0.3);
+        }
+        // Rails only pull defenders once the player has engaged.
         for (const e of this.enemies) {
           if (e.defeated) continue;
           apply(e.body, ENEMIES[e.type].armored ? 1 : 0.25);
@@ -2521,14 +2538,14 @@ export class GameScene extends Phaser.Scene {
     const enemyCol = Phaser.Display.Color.HexStringToColor(spec.color).color;
     const glow = this.add
       .image(cfg.x, cfg.y, 'fx_glow')
-      .setDisplaySize(radius * 3.1, radius * 3.1)
+      .setDisplaySize(radius * 2.05, radius * 2.05)
       .setTint(enemyCol)
-      .setAlpha(0.2)
+      .setAlpha(0.09)
       .setBlendMode(Phaser.BlendModes.ADD)
       .setDepth(16);
     this.tweens.add({
       targets: glow,
-      alpha: 0.32,
+      alpha: 0.16,
       duration: 780 + Math.random() * 620,
       yoyo: true,
       repeat: -1,
@@ -2725,8 +2742,8 @@ export class GameScene extends Phaser.Scene {
       }
     }
     if (shielded > 0) {
-      this.vfx.floatingText(cx, cy - 42, 'SHIELDS UP', '#38bdf8', 18);
-      this.vfx.hitFlash(cx, cy, 0x38bdf8, 70);
+      this.vfx.floatingText(cx, cy - 32, 'SHIELD', '#67e8f9', 12);
+      this.vfx.hitFlash(cx, cy, 0x38bdf8, 24);
     }
   }
 
@@ -2734,6 +2751,7 @@ export class GameScene extends Phaser.Scene {
   private fireLaser(e: EnemyEntity, dmg: number) {
     const gfx = this.add.graphics().setDepth(25);
     this.beams.push({
+      ownerId: e.id,
       x1: e.body.position.x,
       y1: e.body.position.y,
       x2: this.launcherX,
@@ -2750,10 +2768,11 @@ export class GameScene extends Phaser.Scene {
   private fireShockwave(e: EnemyEntity, dmg: number) {
     const gfx = this.add.graphics().setDepth(25);
     this.shockwaves.push({
+      ownerId: e.id,
       x: e.body.position.x,
       y: e.body.position.y,
       r: 0,
-      maxR: 270,
+      maxR: 185,
       warn: weaponDef('shockwave').warning,
       damage: dmg,
       hit: false,
@@ -2765,8 +2784,8 @@ export class GameScene extends Phaser.Scene {
   private spawnMagneticTrap(x: number, y: number) {
     const gfx = this.add.graphics().setDepth(24);
     this.enemyMagneticTraps.push({ x, y, life: 4.5, strength: 900, gfx });
-    this.vfx.hitFlash(x, y, 0xc084fc, 60);
-    this.vfx.floatingText(x, y - 30, 'MAGNETIC TRAP!', '#c084fc', 16);
+    this.vfx.hitFlash(x, y, 0xc084fc, 22);
+    this.vfx.floatingText(x, y - 24, 'MAGNET TRAP', '#c084fc', 12);
   }
 
   /** Advance incoming shells; they damage the bird's integrity and disrupt the launcher. */
@@ -2897,16 +2916,16 @@ export class GameScene extends Phaser.Scene {
       if (w.warn > 0) {
         w.warn -= dt;
         const t = 1 - Phaser.Math.Clamp(w.warn / weaponDef('shockwave').warning, 0, 1);
-        w.gfx.lineStyle(3, 0xfbbf24, 0.3 + t * 0.4);
-        w.gfx.strokeCircle(w.x, w.y, 24 + t * 16);
+        w.gfx.lineStyle(1.5, 0xfbbf24, 0.28 + t * 0.35);
+        w.gfx.strokeCircle(w.x, w.y, 14 + t * 10);
       } else {
         w.r += (w.maxR - w.r) * Math.min(1, dt * 9) + 40 * dt;
         const alpha = Phaser.Math.Clamp(1 - w.r / w.maxR, 0, 1);
-        w.gfx.lineStyle(5, 0xfbbf24, alpha * 0.85);
+        w.gfx.lineStyle(2.4, 0xfbbf24, alpha * 0.72);
         w.gfx.strokeCircle(w.x, w.y, w.r);
         if (!w.hit && birdAirborne) {
           const d = Phaser.Math.Distance.Between(w.x, w.y, p.body.position.x, p.body.position.y);
-          if (Math.abs(d - w.r) < 46) {
+          if (Math.abs(d - w.r) < 38) {
             w.hit = true;
             this.damageBird(Math.round(w.damage), p.body.position.x, p.body.position.y);
           }
@@ -2923,15 +2942,15 @@ export class GameScene extends Phaser.Scene {
       const tz = this.enemyMagneticTraps[i];
       tz.life -= dt;
       tz.gfx.clear();
-      const pulse = 0.35 + Math.sin(this.timeElapsed * 8) * 0.2;
-      tz.gfx.lineStyle(3, 0xc084fc, pulse);
-      tz.gfx.strokeCircle(tz.x, tz.y, 240);
+      const pulse = 0.22 + Math.sin(this.timeElapsed * 7) * 0.1;
+      tz.gfx.lineStyle(1.5, 0xc084fc, pulse);
+      tz.gfx.strokeCircle(tz.x, tz.y, 180);
       if (birdAirborne) {
         const dx = tz.x - p.body.position.x;
         const dy = tz.y - p.body.position.y;
         const d = Math.hypot(dx, dy);
-        if (d < 240 && d > 24) {
-          const f = (1 - d / 240) * tz.strength * dt * p.body.mass;
+        if (d < 180 && d > 24) {
+          const f = (1 - d / 180) * tz.strength * dt * p.body.mass;
           MatterBody.applyForce(p.body, p.body.position, { x: (dx / d) * f, y: (dy / d) * f });
         }
       }
@@ -2987,10 +3006,13 @@ export class GameScene extends Phaser.Scene {
   }
 
   private disruptLauncher(x: number, y: number) {
+    const alreadyDisrupted = this.launcherDisruptTimer > 0.2;
     this.launcherDisruptTimer = 1.15;
-    this.vfx.hitFlash(x, y, 0xf43f5e, 52);
-    this.vfx.floatingText(this.launcherX, this.launcherY - 64, 'LAUNCHER HACKED!', '#f43f5e', 22);
-    this.cameras.main.shake(240, 0.007);
+    this.vfx.hitFlash(x, y, 0xf43f5e, 22);
+    if (!alreadyDisrupted) {
+      this.vfx.floatingText(this.launcherX, this.launcherY - 52, 'DISRUPTED', '#fda4af', 13);
+    }
+    this.cameras.main.shake(200, 0.006);
     soundEngine.playImpact('metal', 0.8);
   }
 
@@ -2998,8 +3020,8 @@ export class GameScene extends Phaser.Scene {
   private damageLauncher(dmg: number, x: number, y: number) {
     if (this.ended) return;
     this.playerHp = Math.max(0, this.playerHp - dmg);
-    this.vfx.hitFlash(x, y, 0xf43f5e, 40);
-    this.vfx.floatingText(this.launcherX, this.launcherY - 30, `-${dmg} LIFE`, '#fb7185', 18);
+    this.vfx.hitFlash(x, y, 0xf43f5e, 18);
+    this.vfx.floatingText(this.launcherX, this.launcherY - 30, `-${dmg}`, '#fb7185', 14);
     soundEngine.playImpact('metal', 0.9);
     this.emitHudSnapshot(true);
 
@@ -3782,8 +3804,8 @@ export class GameScene extends Phaser.Scene {
           }
         }
 
-        // Ignore spawn settling micro-impacts unless struck by projectile
-        if (graceActive && !isProjHit) continue;
+        // Ignore spawn settling / pre-shot micro-impacts unless struck by a player projectile
+        if ((graceActive || this.shotsFired === 0) && !isProjHit) continue;
 
         const dmgBase = speed * 3.4;
 
@@ -3854,8 +3876,8 @@ export class GameScene extends Phaser.Scene {
 
   private damageBlock(blk: BlockEntity, amount: number) {
     // Static structure is usually indestructible, but breakable props such as
-    // bridge planks stay shootable.
-    if (blk.destroyed || (blk.isStatic && !blk.breakable) || amount < 5) return;
+    // bridge planks stay shootable. Never damage blocks before the player fires!
+    if (this.shotsFired === 0 || blk.destroyed || (blk.isStatic && !blk.breakable) || amount < 5) return;
     // DESTRUCTION SYSTEM: each material responds to force its own way — wood and
     // glass shatter easily, alloy barely yields, and a cracked block is far more
     // brittle to follow-up hits. Frozen blocks are more fragile still.
@@ -3890,7 +3912,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private destroyBlock(blk: BlockEntity) {
-    if (blk.destroyed) return;
+    if (this.shotsFired === 0 || blk.destroyed) return;
     blk.destroyed = true;
     const { x, y } = blk.body.position;
     const spec = MATERIALS[blk.material];
@@ -4032,7 +4054,23 @@ export class GameScene extends Phaser.Scene {
     en.hpBg.destroy();
     en.hpBar.destroy();
     en.shieldGfx?.destroy();
+    en.shieldGfx = undefined;
     en.turretGfx?.destroy();
+    en.turretGfx = undefined;
+
+    // Immediately remove any active laser beam or shockwave ring owned by this defeated enemy
+    for (let i = this.beams.length - 1; i >= 0; i--) {
+      if (this.beams[i].ownerId === en.id) {
+        this.beams[i].gfx.destroy();
+        this.beams.splice(i, 1);
+      }
+    }
+    for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+      if (this.shockwaves[i].ownerId === en.id) {
+        this.shockwaves[i].gfx.destroy();
+        this.shockwaves.splice(i, 1);
+      }
+    }
 
     if (spec.explosiveRadius) {
       this.time.delayedCall(70, () => {
@@ -4274,7 +4312,7 @@ export class GameScene extends Phaser.Scene {
       const spec = ENEMIES[e.type];
 
       // PROJECT CHAOS — combat personalities change how a defender behaves.
-      if (e.aiRole) {
+      if (e.aiRole && !this.ended) {
         e.roleTimer -= dt;
         const ex = e.body.position.x;
         const ey = e.body.position.y;
@@ -4300,9 +4338,9 @@ export class GameScene extends Phaser.Scene {
                 warned++;
               }
             }
-            this.aiOverlayGfx.lineStyle(2, 0xfacc15, 0.55 + Math.sin(this.timeElapsed * 10) * 0.2);
-            this.aiOverlayGfx.strokeCircle(ex, ey, 26 + Math.sin(this.timeElapsed * 10) * 4);
-            if (warned > 0) this.vfx.floatingText(ex, ey - e.radius - 18, 'ALERT!', '#facc15', 15);
+            this.aiOverlayGfx.lineStyle(1.4, 0xfacc15, 0.45);
+            this.aiOverlayGfx.strokeCircle(ex, ey, e.radius + 3);
+            if (warned > 0) this.vfx.floatingText(ex, ey - e.radius - 14, 'ALERT', '#facc15', 11);
           }
         } else if (e.aiRole === 'hunter') {
           // HUNTER — chases the airborne bird and intercepts predictable arcs.
@@ -4319,8 +4357,8 @@ export class GameScene extends Phaser.Scene {
             Phaser.Math.Distance.Between(ex, ey, proj.body.position.x, proj.body.position.y) < e.radius + proj.radius + 8) {
             e.roleTimer = cfg.cooldown;
             this.damageBird(Math.round(this.enemyShellDamage * cfg.factor), proj.body.position.x, proj.body.position.y);
-            this.vfx.floatingText(proj.body.position.x, proj.body.position.y - 34, 'INTERCEPTED!', '#fb923c', 18);
-            this.vfx.hitFlash(ex, ey, 0xfb923c, 40);
+            this.vfx.floatingText(proj.body.position.x, proj.body.position.y - 26, 'INTERCEPTED', '#fb923c', 12);
+            this.vfx.hitFlash(ex, ey, 0xfb923c, 22);
           }
         } else if (e.aiRole === 'guardian' && e.roleTimer <= 0) {
           e.roleTimer = roleCooldown('guardian', this.enemyTactic === 'ADAPT');
@@ -4333,15 +4371,16 @@ export class GameScene extends Phaser.Scene {
               shielded++;
             }
           }
-          this.vfx.shockwave(ex, ey, 200, 0x67e8f9, 360);
-          if (shielded > 0) this.vfx.floatingText(ex, ey - e.radius - 16, 'SHIELD UP', '#67e8f9', 15);
+          this.vfx.shockwave(ex, ey, 110, 0x67e8f9, 300);
+          if (shielded > 0) this.vfx.floatingText(ex, ey - e.radius - 14, 'SHIELD', '#67e8f9', 11);
         } else if (e.aiRole === 'saboteur' && e.roleTimer <= 0) {
           e.roleTimer = roleCooldown('saboteur', this.enemyTactic === 'SUPPRESS');
           // SABOTEUR — jams the player's signature ability for a short window.
+          const wasJammed = this.abilityJamTimer > 0.2;
           this.abilityJamTimer = Math.max(this.abilityJamTimer, cfg.duration);
-          this.vfx.floatingText(this.launcherX, this.launcherY - 58, 'ABILITY JAMMED!', '#f43f5e', 20);
-          this.vfx.hitFlash(ex, ey, 0xf43f5e, 30);
-          this.vfx.shake(0.005, 140);
+          if (!wasJammed) this.vfx.floatingText(this.launcherX, this.launcherY - 48, 'JAMMED', '#fda4af', 12);
+          this.vfx.hitFlash(ex, ey, 0xf43f5e, 18);
+          this.vfx.shake(0.004, 120);
           soundEngine.playImpact('metal', 0.6);
         } else if (e.aiRole === 'commander' && e.roleTimer <= 0) {
           e.roleTimer = cfg.cooldown;
@@ -4354,8 +4393,8 @@ export class GameScene extends Phaser.Scene {
               rallied++;
             }
           }
-          this.vfx.shockwave(ex, ey, 260, 0xfacc15, 320);
-          if (rallied > 0) this.vfx.floatingText(ex, ey - e.radius - 16, 'FOCUS FIRE', '#facc15', 15);
+          this.vfx.shockwave(ex, ey, 120, 0xfacc15, 280);
+          if (rallied > 0) this.vfx.floatingText(ex, ey - e.radius - 14, 'FOCUS FIRE', '#facc15', 11);
         } else if (e.aiRole === 'sniper') {
           // Snipers hold their post and paint the launcher (handled in the turret block).
         } else if (e.aiRole === 'engineer' && e.roleTimer <= 0) {
@@ -4370,18 +4409,18 @@ export class GameScene extends Phaser.Scene {
           }
           if (best) {
             best.hp = Math.min(best.maxHp, best.hp + best.maxHp * cfg.factor);
-            this.vfx.hitFlash(best.body.position.x, best.body.position.y, 0x34d399, 18);
-            this.vfx.floatingText(best.body.position.x, best.body.position.y - 20, 'REPAIRED', '#6ee7b7', 14);
+            this.vfx.hitFlash(best.body.position.x, best.body.position.y, 0x34d399, 14);
+            this.vfx.floatingText(best.body.position.x, best.body.position.y - 16, 'REPAIRED', '#6ee7b7', 11);
           }
         }
 
-        // Live role visuals — guardian shield ring & hunter lock marker.
+        // Live role visuals — compact guardian shield ring & subtle hunter lock marker.
         if (this.timeElapsed < e.shieldUntil) {
-          this.aiOverlayGfx.lineStyle(3, 0x67e8f9, 0.55 + Math.sin(this.timeElapsed * 9) * 0.2);
-          this.aiOverlayGfx.strokeCircle(ex, ey, e.radius + 6);
+          this.aiOverlayGfx.lineStyle(1.5, 0x67e8f9, 0.44 + Math.sin(this.timeElapsed * 8) * 0.14);
+          this.aiOverlayGfx.strokeCircle(ex, ey, e.radius + 3);
         }
         if (e.aiRole === 'hunter' && airborne && proj && e.roleTimer <= 0.35) {
-          this.aiOverlayGfx.lineStyle(1.5, 0xfb923c, 0.5);
+          this.aiOverlayGfx.lineStyle(1, 0xfb923c, 0.4);
           this.aiOverlayGfx.lineBetween(ex, ey, proj.body.position.x, proj.body.position.y);
         }
       }
@@ -4406,40 +4445,43 @@ export class GameScene extends Phaser.Scene {
       e.sprite.setRotation(e.body.angle * 0.45);
       e.glow.setPosition(e.body.position.x, e.body.position.y);
 
-      // COUNTER-BATTERY turret: charge reticle fills up, then it fires back.
-      // PROJECT CHAOS HARD RULE — turrets stay dormant until the player has
-      // fired, so nothing (launcher, bird or friendly core) can be damaged
-      // before the player actually engages. Keeps every level fair.
-      if (e.isTurret && e.turretGfx && !this.turretDisabled && this.shotsFired > 0) {
-        const ready = 1 - Phaser.Math.Clamp(e.turretTimer / this.turretFireInterval, 0, 1);
-        const cx = e.body.position.x;
-        const cy = e.body.position.y;
-        e.turretGfx.clear();
-        // Snipers paint a laser sight on the launcher before firing.
-        if (e.aiRole === 'sniper') {
-          e.turretGfx.lineStyle(1.5, 0xff9a9a, 0.35 + ready * 0.4);
-          e.turretGfx.lineBetween(cx, cy, this.launcherX, this.launcherY);
-        }
-        e.turretGfx.lineStyle(2, 0xf43f5e, 0.45 + Math.sin(this.timeElapsed * 6) * 0.22);
-        e.turretGfx.strokeCircle(cx, cy, e.radius + 9);
-        e.turretGfx.lineStyle(3, 0xff9a9a, 0.9);
-        e.turretGfx.beginPath();
-        e.turretGfx.arc(cx, cy, e.radius + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ready);
-        e.turretGfx.strokePath();
-        e.turretTimer -= dt;
-        if (e.turretTimer <= 0) {
-          this.fireEnemyWeapon(e);
-          e.turretTimer = this.turretFireInterval * (e.aiRole === 'sniper' ? 0.7 : 1) * this.combatDirector.fireRateMultiplier;
+      // COUNTER-BATTERY turret: compact charge ring around active turret enemies only.
+      if (e.turretGfx) {
+        if (!e.isTurret || this.turretDisabled || this.ended || this.shotsFired === 0) {
+          e.turretGfx.clear();
+        } else {
+          const ready = 1 - Phaser.Math.Clamp(e.turretTimer / this.turretFireInterval, 0, 1);
+          const cx = e.body.position.x;
+          const cy = e.body.position.y;
+          const ringR = e.radius + 3;
+          e.turretGfx.clear();
+          if (e.aiRole === 'sniper') {
+            e.turretGfx.lineStyle(1, 0xff9a9a, 0.24 + ready * 0.28);
+            e.turretGfx.lineBetween(cx, cy, this.launcherX, this.launcherY);
+          }
+          e.turretGfx.lineStyle(1, 0xf43f5e, 0.3);
+          e.turretGfx.strokeCircle(cx, cy, ringR);
+          e.turretGfx.lineStyle(1.8, 0xfca5a5, 0.78);
+          e.turretGfx.beginPath();
+          e.turretGfx.arc(cx, cy, ringR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ready);
+          e.turretGfx.strokePath();
+          e.turretTimer -= dt;
+          if (e.turretTimer <= 0) {
+            this.fireEnemyWeapon(e);
+            e.turretTimer = this.turretFireInterval * (e.aiRole === 'sniper' ? 0.7 : 1) * this.combatDirector.fireRateMultiplier;
+          }
         }
       }
 
       // Shield graphic
       if (e.shieldGfx) {
         e.shieldGfx.clear();
-        e.shieldGfx.lineStyle(5, 0x38bdf8, 0.85);
-        e.shieldGfx.beginPath();
-        e.shieldGfx.arc(e.body.position.x, e.body.position.y, e.radius + 7, Math.PI * 0.68, Math.PI * 1.32);
-        e.shieldGfx.strokePath();
+        if (!this.ended) {
+          e.shieldGfx.lineStyle(2.5, 0x38bdf8, 0.75);
+          e.shieldGfx.beginPath();
+          e.shieldGfx.arc(e.body.position.x, e.body.position.y, e.radius + 4, Math.PI * 0.68, Math.PI * 1.32);
+          e.shieldGfx.strokePath();
+        }
       }
 
       // Lava hazard damage (only once the player has engaged — nothing dies automatically before shot 1)
@@ -4527,11 +4569,11 @@ export class GameScene extends Phaser.Scene {
     if (this.launcherDisruptTimer > 0) this.launcherDisruptTimer = Math.max(0, this.launcherDisruptTimer - dt);
     if (this.abilityJamTimer > 0) this.abilityJamTimer = Math.max(0, this.abilityJamTimer - dt);
 
-    // Update incoming enemy shells (counter-battery)
-    this.updateShells(dt);
-
-    // §5: advance the wider enemy arsenal (beams, shockwaves, magnetic traps)
-    this.updateEnemyWeapons(dt);
+    // Update incoming enemy shells & weapon effects only while match is active
+    if (!this.ended) {
+      this.updateShells(dt);
+      this.updateEnemyWeapons(dt);
+    }
 
     // Update active projectile
     this.updateActiveProjectile(dt);
@@ -5164,6 +5206,10 @@ export class GameScene extends Phaser.Scene {
   private finishLevel(won: boolean) {
     if (this.ended || !this.level) return;
     this.ended = true;
+    this.launcherDisruptTimer = 0;
+    this.abilityJamTimer = 0;
+    this.clearEnemyEffects();
+    this.vfx?.clearAll();
 
     const projLeft = this.queue.length + (this.activeProj && !this.activeProj.launched ? 1 : 0);
     const projectilesLeftBonus = won ? projLeft * 10000 : 0;
@@ -5441,13 +5487,13 @@ export class GameScene extends Phaser.Scene {
     if (this.lockedEnemy && !this.lockedEnemy.defeated && this.activeProj && !this.activeProj.removed) {
       const lx = this.lockedEnemy.body.position.x;
       const ly = this.lockedEnemy.body.position.y;
-      const rr = this.lockedEnemy.radius + 14 + Math.sin(this.timeElapsed * 14) * 4;
-      this.lockReticleGfx.lineStyle(3, 0xfacc15, 0.92);
+      const rr = this.lockedEnemy.radius + 6 + Math.sin(this.timeElapsed * 12) * 2;
+      this.lockReticleGfx.lineStyle(1.6, 0xfacc15, 0.82);
       this.lockReticleGfx.strokeCircle(lx, ly, rr);
-      this.lockReticleGfx.lineBetween(lx - rr - 8, ly, lx - rr + 6, ly);
-      this.lockReticleGfx.lineBetween(lx + rr - 6, ly, lx + rr + 8, ly);
-      this.lockReticleGfx.lineBetween(lx, ly - rr - 8, lx, ly - rr + 6);
-      this.lockReticleGfx.lineBetween(lx, ly + rr - 6, lx, ly + rr + 8);
+      this.lockReticleGfx.lineBetween(lx - rr - 4, ly, lx - rr + 3, ly);
+      this.lockReticleGfx.lineBetween(lx + rr - 3, ly, lx + rr + 4, ly);
+      this.lockReticleGfx.lineBetween(lx, ly - rr - 4, lx, ly - rr + 3);
+      this.lockReticleGfx.lineBetween(lx, ly + rr - 3, lx, ly + rr + 4);
     } else {
       this.lockedEnemy = null;
     }

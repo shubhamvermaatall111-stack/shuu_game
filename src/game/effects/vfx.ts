@@ -62,9 +62,29 @@ export function createParticleTextures(scene: Phaser.Scene) {
 export class VfxManager {
   private scene: Phaser.Scene;
   private shakeEnabled = true;
+  private active = new Set<Phaser.GameObjects.GameObject>();
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
+  }
+
+  private track<T extends Phaser.GameObjects.GameObject>(obj: T): T {
+    this.active.add(obj);
+    return obj;
+  }
+
+  private release(obj: Phaser.GameObjects.GameObject) {
+    this.active.delete(obj);
+    if (obj.active) obj.destroy();
+  }
+
+  /** Destroy every active transient VFX object (rings, flashes, particles, floating text). */
+  public clearAll() {
+    for (const obj of this.active) {
+      this.scene.tweens.killTweensOf(obj);
+      obj.destroy();
+    }
+    this.active.clear();
   }
 
   public setShakeEnabled(enabled: boolean) {
@@ -76,40 +96,40 @@ export class VfxManager {
     this.scene.cameras.main.shake(duration, intensity);
   }
 
-  public hitFlash(x: number, y: number, color = 0x00f0ff, radius = 36) {
-    const flash = this.scene.add.image(x, y, 'fx_glow').setDepth(45);
-    flash.setTint(color).setAlpha(0.9).setScale(radius / 16).setBlendMode(Phaser.BlendModes.ADD);
+  public hitFlash(x: number, y: number, color = 0x00f0ff, radius = 26) {
+    const flash = this.track(this.scene.add.image(x, y, 'fx_glow').setDepth(45));
+    flash.setTint(color).setAlpha(0.75).setScale(radius / 16).setBlendMode(Phaser.BlendModes.ADD);
     this.scene.tweens.add({
       targets: flash,
       alpha: 0,
-      scale: (radius / 16) * 2.1,
+      scale: (radius / 16) * 1.75,
       duration: 180,
       ease: 'Quad.easeOut',
-      onComplete: () => flash.destroy(),
+      onComplete: () => this.release(flash),
     });
   }
 
-  public shockwave(x: number, y: number, maxRadius = 180, color = 0x00f0ff, duration = 380) {
-    const ring = this.scene.add.image(x, y, 'fx_ring').setDepth(44);
-    ring.setTint(color).setAlpha(0.95).setScale(0.18).setBlendMode(Phaser.BlendModes.ADD);
+  public shockwave(x: number, y: number, maxRadius = 150, color = 0x00f0ff, duration = 340) {
+    const ring = this.track(this.scene.add.image(x, y, 'fx_ring').setDepth(44));
+    ring.setTint(color).setAlpha(0.85).setScale(0.16).setBlendMode(Phaser.BlendModes.ADD);
     this.scene.tweens.add({
       targets: ring,
       scale: maxRadius / 54,
       alpha: 0,
       duration,
       ease: 'Cubic.easeOut',
-      onComplete: () => ring.destroy(),
+      onComplete: () => this.release(ring),
     });
 
-    const core = this.scene.add.image(x, y, 'fx_glow').setDepth(43);
-    core.setTint(color).setAlpha(0.55).setScale(0.6).setBlendMode(Phaser.BlendModes.ADD);
+    const core = this.track(this.scene.add.image(x, y, 'fx_glow').setDepth(43));
+    core.setTint(color).setAlpha(0.4).setScale(0.45).setBlendMode(Phaser.BlendModes.ADD);
     this.scene.tweens.add({
       targets: core,
-      scale: maxRadius / 24,
+      scale: maxRadius / 28,
       alpha: 0,
-      duration: duration * 0.72,
+      duration: duration * 0.65,
       ease: 'Quad.easeOut',
-      onComplete: () => core.destroy(),
+      onComplete: () => this.release(core),
     });
   }
 
@@ -123,21 +143,23 @@ export class VfxManager {
     texture: 'fx_spark' | 'fx_shard' | 'fx_glow' | 'fx_smoke' = 'fx_spark',
     gravityY = 420
   ) {
-    const emitter = this.scene.add.particles(x, y, texture, {
-      speed: { min: speedMin, max: speedMax },
-      angle: { min: 0, max: 360 },
-      scale: { start: texture === 'fx_smoke' ? 0.85 : 0.75, end: 0.05 },
-      alpha: { start: texture === 'fx_smoke' ? 0.5 : 1, end: 0 },
-      lifespan: { min: 280, max: 720 },
-      gravityY,
-      rotate: { min: 0, max: 360 },
-      tint: color,
-      blendMode: texture === 'fx_smoke' ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD,
-      emitting: false,
-    }).setDepth(42);
+    const emitter = this.track(
+      this.scene.add.particles(x, y, texture, {
+        speed: { min: speedMin, max: speedMax },
+        angle: { min: 0, max: 360 },
+        scale: { start: texture === 'fx_smoke' ? 0.85 : 0.72, end: 0.05 },
+        alpha: { start: texture === 'fx_smoke' ? 0.45 : 0.95, end: 0 },
+        lifespan: { min: 260, max: 680 },
+        gravityY,
+        rotate: { min: 0, max: 360 },
+        tint: color,
+        blendMode: texture === 'fx_smoke' ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD,
+        emitting: false,
+      }).setDepth(42)
+    );
 
     emitter.explode(count, 0, 0);
-    this.scene.time.delayedCall(900, () => emitter.destroy());
+    this.scene.time.delayedCall(900, () => this.release(emitter));
   }
 
   public materialDestruction(x: number, y: number, material: MaterialType, sizeFactor = 1) {
@@ -151,21 +173,21 @@ export class VfxManager {
     if (material === 'wood' || material === 'stone') {
       this.burstParticles(x, y, 0x94a3b8, 6, 30, 120, 'fx_smoke', -40);
     }
-    this.hitFlash(x, y, mainCol, 30 * sizeFactor);
+    this.hitFlash(x, y, mainCol, 24 * sizeFactor);
   }
 
-  public explosion(x: number, y: number, radius = 180, colorHex = '#fb923c') {
+  public explosion(x: number, y: number, radius = 160, colorHex = '#fb923c') {
     const col = Phaser.Display.Color.HexStringToColor(colorHex).color;
-    this.shockwave(x, y, radius, col, 420);
-    this.shockwave(x, y, radius * 0.65, 0xfef08a, 280);
-    this.burstParticles(x, y, col, 28, 120, 480, 'fx_spark', 260);
-    this.burstParticles(x, y, 0xfef08a, 18, 90, 360, 'fx_glow', 160);
-    this.burstParticles(x, y, 0x334155, 14, 40, 190, 'fx_smoke', -90);
-    this.shake(Math.min(0.022, radius / 11000), 300);
+    this.shockwave(x, y, radius, col, 400);
+    this.shockwave(x, y, radius * 0.6, 0xfef08a, 260);
+    this.burstParticles(x, y, col, 24, 120, 440, 'fx_spark', 260);
+    this.burstParticles(x, y, 0xfef08a, 14, 90, 320, 'fx_glow', 160);
+    this.burstParticles(x, y, 0x334155, 12, 40, 180, 'fx_smoke', -90);
+    this.shake(Math.min(0.02, radius / 12000), 280);
   }
 
   public lightningArc(x1: number, y1: number, x2: number, y2: number, color = 0x60a5fa) {
-    const g = this.scene.add.graphics().setDepth(50);
+    const g = this.track(this.scene.add.graphics().setDepth(50));
     g.setBlendMode(Phaser.BlendModes.ADD);
 
     const drawBolt = (alpha: number, width: number, boltColor: number) => {
@@ -183,51 +205,53 @@ export class VfxManager {
       g.strokePath();
     };
 
-    drawBolt(0.55, 10, color);
-    drawBolt(1, 3.2, 0xffffff);
-    this.hitFlash(x2, y2, color, 42);
+    drawBolt(0.5, 8, color);
+    drawBolt(0.95, 2.5, 0xffffff);
+    this.hitFlash(x2, y2, color, 28);
 
     this.scene.tweens.add({
       targets: g,
       alpha: 0,
-      duration: 260,
-      onComplete: () => g.destroy(),
+      duration: 240,
+      onComplete: () => this.release(g),
     });
   }
 
-  public floatingText(x: number, y: number, text: string, color = '#facc15', fontSize = 24) {
-    const txt = this.scene.add
-      .text(x, y, text, {
-        fontFamily: 'Orbitron, sans-serif',
-        fontSize: `${fontSize}px`,
-        fontStyle: 'bold',
-        color,
-        stroke: '#040712',
-        strokeThickness: 5,
-      })
-      .setOrigin(0.5)
-      .setDepth(60);
+  public floatingText(x: number, y: number, text: string, color = '#facc15', fontSize = 18) {
+    const txt = this.track(
+      this.scene.add
+        .text(x, y, text, {
+          fontFamily: 'Space Grotesk, Inter, sans-serif',
+          fontSize: `${fontSize}px`,
+          fontStyle: 'bold',
+          color,
+          stroke: '#040712',
+          strokeThickness: 3,
+        })
+        .setOrigin(0.5)
+        .setDepth(60)
+    );
 
     this.scene.tweens.add({
       targets: txt,
-      y: y - 72,
-      scale: { from: 0.7, to: 1.15 },
+      y: y - 54,
+      scale: { from: 0.85, to: 1.05 },
       alpha: { from: 1, to: 0 },
-      duration: 950,
+      duration: 820,
       ease: 'Cubic.easeOut',
-      onComplete: () => txt.destroy(),
+      onComplete: () => this.release(txt),
     });
   }
 
-  public trailDot(x: number, y: number, color: number, radius = 8) {
-    const dot = this.scene.add.image(x, y, 'fx_glow').setDepth(18);
-    dot.setTint(color).setAlpha(0.75).setScale(radius / 16).setBlendMode(Phaser.BlendModes.ADD);
+  public trailDot(x: number, y: number, color: number, radius = 7) {
+    const dot = this.track(this.scene.add.image(x, y, 'fx_glow').setDepth(18));
+    dot.setTint(color).setAlpha(0.7).setScale(radius / 16).setBlendMode(Phaser.BlendModes.ADD);
     this.scene.tweens.add({
       targets: dot,
       alpha: 0,
       scale: 0.08,
-      duration: 380,
-      onComplete: () => dot.destroy(),
+      duration: 340,
+      onComplete: () => this.release(dot),
     });
   }
 }

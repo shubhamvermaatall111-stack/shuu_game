@@ -150,9 +150,9 @@ const WORLD_BOSSES: Record<number, BossArchetype> = {
     intro: 'DOMINION ACCELERATES TO WARTIME',
     defeat: 'DOMINION FALLEN',
     phases: [
-      { name: 'BULWARK', hpFloor: 1, armor: 0.36, fireMult: 1.1, label: 'PHASE 1 — BULWARK', reinforcement: [] },
-      { name: 'SIEGE MODE', hpFloor: 0.55, armor: 0.36, fireMult: 1.4, label: 'PHASE 2 — SIEGE MODE', reinforcement: ['titan'] },
-      { name: 'OMEGA ARMAMENT', hpFloor: 0.25, armor: 0.36, fireMult: 1.6, label: 'FINAL PHASE — OMEGA ARMAMENT', reinforcement: ['titan', 'shield'] },
+      { name: 'BULWARK', hpFloor: 1, armor: 0.24, fireMult: 1.05, label: 'PHASE 1 — BULWARK', reinforcement: [] },
+      { name: 'SIEGE MODE', hpFloor: 0.55, armor: 0.24, fireMult: 1.25, label: 'PHASE 2 — SIEGE MODE', reinforcement: ['titan'] },
+      { name: 'OMEGA ARMAMENT', hpFloor: 0.25, armor: 0.24, fireMult: 1.4, label: 'FINAL PHASE — OMEGA ARMAMENT', reinforcement: ['titan', 'shield'] },
     ],
   },
   9: {
@@ -163,9 +163,9 @@ const WORLD_BOSSES: Record<number, BossArchetype> = {
     intro: 'LEVIATHAN TEARS THROUGH THE RIFT',
     defeat: 'LEVIATHAN CONSUMED',
     phases: [
-      { name: 'RIFT HIDE', hpFloor: 1, armor: 0.3, fireMult: 1.15, label: 'PHASE 1 — RIFT HIDE', reinforcement: [] },
-      { name: 'GRAVITY MAW', hpFloor: 0.6, armor: 0.32, fireMult: 1.4, label: 'PHASE 2 — GRAVITY MAW', reinforcement: ['magnetic'] },
-      { name: 'EVENT HORIZON', hpFloor: 0.3, armor: 0.34, fireMult: 1.6, label: 'FINAL PHASE — EVENT HORIZON', reinforcement: ['invisible', 'magnetic'] },
+      { name: 'RIFT HIDE', hpFloor: 1, armor: 0.2, fireMult: 1.05, label: 'PHASE 1 — RIFT HIDE', reinforcement: [] },
+      { name: 'GRAVITY MAW', hpFloor: 0.6, armor: 0.22, fireMult: 1.25, label: 'PHASE 2 — GRAVITY MAW', reinforcement: ['magnetic'] },
+      { name: 'EVENT HORIZON', hpFloor: 0.3, armor: 0.24, fireMult: 1.4, label: 'FINAL PHASE — EVENT HORIZON', reinforcement: ['invisible', 'magnetic'] },
     ],
   },
   10: {
@@ -176,10 +176,10 @@ const WORLD_BOSSES: Record<number, BossArchetype> = {
     intro: 'OMEGA PRIME — ADAPTIVE COMBAT MACHINE',
     defeat: 'OMEGA PRIME TERMINATED',
     phases: [
-      { name: 'ADAPTIVE SHELL', hpFloor: 1, armor: 0.32, fireMult: 1.2, label: 'PHASE 1 — ADAPTIVE SHELL', reinforcement: [] },
-      { name: 'WAR PROTOCOL', hpFloor: 0.7, armor: 0.32, fireMult: 1.4, label: 'PHASE 2 — WAR PROTOCOL', reinforcement: ['titan'] },
-      { name: 'OVERDRIVE', hpFloor: 0.4, armor: 0.34, fireMult: 1.6, label: 'PHASE 3 — OVERDRIVE', reinforcement: ['shield', 'drone'] },
-      { name: 'FINAL STAND', hpFloor: 0.16, armor: 0.4, fireMult: 1.8, label: 'FINAL PHASE — FINAL STAND', reinforcement: ['titan', 'explosive'] },
+      { name: 'ADAPTIVE SHELL', hpFloor: 1, armor: 0.2, fireMult: 1.1, label: 'PHASE 1 — ADAPTIVE SHELL', reinforcement: [] },
+      { name: 'WAR PROTOCOL', hpFloor: 0.7, armor: 0.2, fireMult: 1.25, label: 'PHASE 2 — WAR PROTOCOL', reinforcement: ['titan'] },
+      { name: 'OVERDRIVE', hpFloor: 0.4, armor: 0.22, fireMult: 1.35, label: 'PHASE 3 — OVERDRIVE', reinforcement: ['shield', 'drone'] },
+      { name: 'FINAL STAND', hpFloor: 0.16, armor: 0.24, fireMult: 1.45, label: 'FINAL PHASE — FINAL STAND', reinforcement: ['titan', 'explosive'] },
     ],
   },
 };

@@ -166,6 +166,8 @@ export interface ProjectileSpec {
   speedMultiplier: number;
   unlockWorld: number;
   asset: string;
+  /** Unique base energy/integrity pool for this bird (distinct per bird, scaled by evolution). */
+  energy: number;
   stats: {
     power: number;
     speed: number;
@@ -622,6 +624,10 @@ export interface GameHudSnapshot {
   chaosLabel: string;
   /** Evolution stage (1-3) of the bird currently on the launcher. */
   activeBirdStage: number;
+  /** Unique energy pool of the currently loaded or airborne bird. */
+  activeBirdEnergy: number;
+  activeBirdMaxEnergy: number;
+  activeBirdType: ProjectileType | null;
   /** Live enemy tactic chosen by the combat director (shown for transparency). */
   enemyTactic?: string;
   /** Arcade mode label (e.g. "BOSS RUSH") when playing a non-campaign mode. */

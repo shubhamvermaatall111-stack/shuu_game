@@ -350,8 +350,8 @@ export function GameHUD() {
 
       {/* Bottom Bar — Clean & minimal */}
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-        {/* Left: Projectile Queue */}
-        <div className="hud-pill" style={{ gap: 8, padding: '6px 10px' }}>
+        {/* Left: Projectile Queue + Unique Active Bird Energy */}
+        <div className="hud-pill" style={{ gap: 10, padding: '6px 11px' }}>
           <div style={{ display: 'flex', gap: 5, alignItems: 'center' }}>
             {hud.projectilesRemaining.map((pType, i) => {
               const spec = PROJECTILES[pType];
@@ -359,7 +359,7 @@ export function GameHUD() {
               return (
                 <div
                   key={`${pType}_${i}`}
-                  title={`${spec.name} — ${spec.abilityName}`}
+                  title={`${spec.name} — ${spec.abilityName} (${spec.energy} Energy)`}
                   style={{
                     width: isCurrent ? 38 : 30,
                     height: isCurrent ? 38 : 30,
@@ -391,6 +391,37 @@ export function GameHUD() {
               </span>
             )}
           </div>
+
+          {hud.activeBirdType && hud.activeBirdMaxEnergy > 0 && (() => {
+            const bSpec = PROJECTILES[hud.activeBirdType];
+            const bPct = Math.max(0, Math.min(100, Math.round((hud.activeBirdEnergy / hud.activeBirdMaxEnergy) * 100)));
+            const low = bPct <= 35;
+            return (
+              <>
+                <div className="hud-divider" />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 74 }} title={`${bSpec.name} Energy`}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 6 }}>
+                    <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.08em', color: bSpec.color }}>
+                      {bSpec.shortName}
+                    </span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: low ? '#fca5a5' : '#e2e8f0', fontVariantNumeric: 'tabular-nums' }}>
+                      {hud.activeBirdEnergy}/{hud.activeBirdMaxEnergy}
+                    </span>
+                  </div>
+                  <div style={{ width: '100%', height: 3, borderRadius: 99, background: 'rgba(255,255,255,0.12)', overflow: 'hidden' }}>
+                    <div
+                      style={{
+                        width: `${bPct}%`,
+                        height: '100%',
+                        background: low ? '#ef4444' : bSpec.color,
+                        transition: 'width 0.16s ease',
+                      }}
+                    />
+                  </div>
+                </div>
+              </>
+            );
+          })()}
         </div>
 
         {/* Center: Ability trigger only while airborne */}

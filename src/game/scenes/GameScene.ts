@@ -60,7 +60,7 @@ import { directDifficulty, type AssistSignal, type DifficultyProfile } from '../
 import { blockDamageScale, destructionProfile, isConductive } from '../systems/destructionSystem';
 import { EnvironmentalEventSystem, type EnvEventDef } from '../systems/environmentalEvents';
 import { roleCooldown, roleConfig } from '../systems/enemyAI';
-import { birdTuning, clampBirdStage } from '../systems/birdEvolution';
+import { birdMaxEnergy, birdTuning, clampBirdStage } from '../systems/birdEvolution';
 import { abilityShout, abilityAccent } from '../systems/birdAbility';
 import { pickEnemyWeapon, weaponDef, type EnemyWeaponId } from '../systems/enemyWeapons';
 import { crossedHoopOpening, inHoopOpening } from '../systems/hoopSwish';
@@ -3102,6 +3102,7 @@ export class GameScene extends Phaser.Scene {
       ease: 'Back.easeOut',
     });
 
+    const birdEnergy = birdMaxEnergy(spec, this.stageOf(pType));
     const projEntity: ProjectileEntity = {
       body,
       sprite,
@@ -3125,8 +3126,8 @@ export class GameScene extends Phaser.Scene {
       phaseTimer: 0,
       prevX: this.launcherX,
       prevY: this.launcherY,
-      hp: 100,
-      maxHp: 100,
+      hp: birdEnergy,
+      maxHp: birdEnergy,
       hpGfx: this.add.graphics().setDepth(22),
     };
 
@@ -3957,7 +3958,9 @@ export class GameScene extends Phaser.Scene {
       amount *= 0.45;
       this.vfx.hitFlash(en.body.position.x, en.body.position.y - en.radius, 0x67e8f9, 16);
     }
-    let finalDmg = amount * (en.frozen ? 1.45 : 1);
+    // Scale player attack power smoothly with campaign depth so late levels stay fair.
+    const attackScale = 1 + (this.levelPowerScale - 1) * 0.45;
+    let finalDmg = amount * (en.frozen ? 1.45 : 1) * (sourceType ? attackScale : 1);
 
     // Shield Bot resists frontal left impacts
     if (ENEMIES[en.type].shieldedFront && hitFromLeft && !ignoreShield) {
@@ -5330,6 +5333,9 @@ export class GameScene extends Phaser.Scene {
       chaosScore: this.chaosScore,
       chaosLabel: this.chaosLabel,
       activeBirdStage: this.activeProj ? this.stageOf(this.activeProj.type) : 1,
+      activeBirdEnergy: this.activeProj && !this.activeProj.removed ? Math.max(0, Math.round(this.activeProj.hp)) : 0,
+      activeBirdMaxEnergy: this.activeProj && !this.activeProj.removed ? Math.round(this.activeProj.maxHp) : 0,
+      activeBirdType: this.activeProj && !this.activeProj.removed ? this.activeProj.type : null,
       enemyTactic: this.enemyTactic,
       modeLabel:
         this.level.mode && this.level.mode !== 'campaign' && this.level.mode !== 'daily'

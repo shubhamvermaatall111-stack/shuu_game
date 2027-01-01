@@ -301,9 +301,9 @@ function projectilesFor(id: number, ammo: number): ProjectileType[] {
   return out;
 }
 
-/** Boss HP scales with how deep the world sits in the campaign. */
+/** Boss HP scales smoothly with world depth so late bosses stay challenging and beatable. */
 function bossHpFor(worldId: number): number {
-  return 240 + worldId * 46;
+  return 190 + worldId * 28;
 }
 
 /** Build a level's dedicated objective props (ally cage / exit portal / core). */

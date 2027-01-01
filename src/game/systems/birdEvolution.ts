@@ -46,6 +46,13 @@ export const BIRD_XP_PER_WIN = 90;
 const STAGE_POWER_MULT = [1, 1.16, 1.36];
 const STAGE_BLAST_MULT = [1, 1.2, 1.45];
 const STAGE_CTRL_MULT = [1, 1.18, 1.4];
+const STAGE_ENERGY_MULT = [1, 1.15, 1.35];
+
+/** Unique maximum energy pool for a given bird spec and evolution stage. */
+export function birdMaxEnergy(spec: ProjectileSpec, stage: number = 1): number {
+  const idx = clampBirdStage(stage) - 1;
+  return Math.round(spec.energy * STAGE_ENERGY_MULT[idx]);
+}
 
 /** Clamp any stage input to a valid 1..3 form. */
 export function clampBirdStage(stage: number): number {

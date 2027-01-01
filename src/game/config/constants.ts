@@ -190,6 +190,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.04,
     unlockWorld: 1,
     asset: './assets/projectiles/plasma-orb.png',
+    energy: 100,
     stats: { power: 68, speed: 84, radius: 45, control: 92 },
   },
   nuclear: {
@@ -209,6 +210,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.96,
     unlockWorld: 1,
     asset: './assets/projectiles/nuclear-core.png',
+    energy: 175,
     stats: { power: 98, speed: 68, radius: 96, control: 65 },
   },
   lightning: {
@@ -228,6 +230,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.12,
     unlockWorld: 1,
     asset: './assets/projectiles/lightning-striker.png',
+    energy: 90,
     stats: { power: 82, speed: 95, radius: 85, control: 86 },
   },
   magnetic: {
@@ -247,6 +250,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.98,
     unlockWorld: 2,
     asset: './assets/projectiles/magnetic-sphere.png',
+    energy: 140,
     stats: { power: 76, speed: 74, radius: 92, control: 82 },
   },
   frost: {
@@ -266,6 +270,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.0,
     unlockWorld: 3,
     asset: './assets/projectiles/frost-bomb.png',
+    energy: 120,
     stats: { power: 72, speed: 78, radius: 88, control: 88 },
   },
   sonic: {
@@ -285,6 +290,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.05,
     unlockWorld: 2,
     asset: './assets/projectiles/sonic-blaster.png',
+    energy: 115,
     stats: { power: 86, speed: 84, radius: 95, control: 78 },
   },
   drill: {
@@ -304,6 +310,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.08,
     unlockWorld: 2,
     asset: './assets/projectiles/drill-projectile.png',
+    energy: 160,
     stats: { power: 92, speed: 90, radius: 42, control: 80 },
   },
   blackhole: {
@@ -323,6 +330,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.94,
     unlockWorld: 4,
     asset: './assets/projectiles/black-hole-core.png',
+    energy: 190,
     stats: { power: 96, speed: 70, radius: 100, control: 76 },
   },
 
@@ -344,6 +352,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.14,
     unlockWorld: 0,
     asset: './assets/projectiles/phantom.png',
+    energy: 95,
     stats: { power: 74, speed: 90, radius: 60, control: 95 },
   },
   titan: {
@@ -363,6 +372,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.9,
     unlockWorld: 0,
     asset: './assets/projectiles/titan.png',
+    energy: 220,
     stats: { power: 100, speed: 60, radius: 88, control: 58 },
   },
   nova: {
@@ -382,6 +392,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.06,
     unlockWorld: 0,
     asset: './assets/projectiles/nova.png',
+    energy: 115,
     stats: { power: 80, speed: 86, radius: 72, control: 84 },
   },
   gravity: {
@@ -401,6 +412,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.98,
     unlockWorld: 0,
     asset: './assets/projectiles/gravity.png',
+    energy: 150,
     stats: { power: 78, speed: 76, radius: 98, control: 80 },
   },
   chrono: {
@@ -420,6 +432,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.0,
     unlockWorld: 0,
     asset: './assets/projectiles/chrono.png',
+    energy: 130,
     stats: { power: 70, speed: 82, radius: 86, control: 90 },
   },
   mirage: {
@@ -439,6 +452,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.1,
     unlockWorld: 0,
     asset: './assets/projectiles/mirage.png',
+    energy: 105,
     stats: { power: 76, speed: 88, radius: 78, control: 92 },
   },
   emp: {
@@ -458,6 +472,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 1.04,
     unlockWorld: 0,
     asset: './assets/projectiles/emp.png',
+    energy: 160,
     stats: { power: 84, speed: 84, radius: 90, control: 82 },
   },
   meteor: {
@@ -477,6 +492,7 @@ export const PROJECTILES: Record<ProjectileType, ProjectileSpec> = {
     speedMultiplier: 0.96,
     unlockWorld: 0,
     asset: './assets/projectiles/meteor.png',
+    energy: 185,
     stats: { power: 96, speed: 72, radius: 80, control: 66 },
   },
 };

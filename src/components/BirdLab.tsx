@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpCircle, Zap, Lock } from 'lucide-react';
 import { PROJECTILE_LIST } from '../game/config/constants';
-import { BIRD_STAGE_NAMES, BIRD_EVOLVE_XP, birdTuning } from '../game/systems/birdEvolution';
+import { BIRD_STAGE_NAMES, BIRD_EVOLVE_XP, birdMaxEnergy, birdTuning } from '../game/systems/birdEvolution';
 import { unlockDefFor } from '../game/systems/rewardSystem';
 import { useGameStore } from '../store/gameStore';
 import { soundEngine } from '../game/audio/soundEngine';
@@ -129,6 +129,12 @@ export function BirdLab() {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                  <Meter
+                    label="ENERGY"
+                    pct={(birdMaxEnergy(p, stage) / 300) * 100}
+                    color="#f5c451"
+                    valueText={`${birdMaxEnergy(p, stage)}`}
+                  />
                   <Meter
                     label="POWER"
                     pct={(tune.power / 1.6) * 100}

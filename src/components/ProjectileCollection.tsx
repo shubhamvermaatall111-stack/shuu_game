@@ -126,6 +126,7 @@ export function ProjectileCollection() {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                  <StatBar label="ENERGY" value={Math.min(100, Math.round((p.energy / 220) * 100))} color="#f5c451" />
                   <StatBar label="POWER" value={p.stats.power} color={p.color} />
                   <StatBar label="SPEED" value={p.stats.speed} color="#38bdf8" />
                   <StatBar label="BLAST" value={p.stats.radius} color="#fb923c" />
